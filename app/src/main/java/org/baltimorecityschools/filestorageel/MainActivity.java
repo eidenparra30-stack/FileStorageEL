@@ -16,10 +16,18 @@ import java.io.IOException;
 
 public class MainActivity extends AppCompatActivity {
 
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        try {
+            createdFile();
+            readFile();
+        } catch (IOException e) {
+           Log.d("EEEEEEEEEEE", "(IOException caught: " + e.toString());
+        }
 
     }
 
@@ -48,8 +56,8 @@ public class MainActivity extends AppCompatActivity {
         while ( (ch= fIn.read()) != -1){
             fileBody += Character. toString((char )ch);
         }
-        Log.d("AAAAAAAAAAAAA", "Your file contents were:");
-        Log.d("AAAAAAAAAAAAA", fileBody);
+        Log.d("AAAAAAAAAAAAAAA", "Your file contents were:");
+        Log.d("AAAAAAAAAAAAAAA", fileBody);
 
         //ALWAYS close your connection
         fIn.close();
