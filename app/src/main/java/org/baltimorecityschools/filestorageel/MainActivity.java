@@ -13,6 +13,7 @@ import androidx.core.view.WindowInsetsCompat;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -25,6 +26,7 @@ public class MainActivity extends AppCompatActivity {
         try {
             createdFile();
             readFile();
+            readAsset("assets1.json");
         } catch (IOException e) {
            Log.d("EEEEEEEEEEE", "(IOException caught: " + e.toString());
         }
@@ -61,6 +63,37 @@ public class MainActivity extends AppCompatActivity {
 
         //ALWAYS close your connection
         fIn.close();
+    }
+
+    protected String readAsset(String filename) throws IOException {
+        // this method reads a file located in the assets folder
+        // and returns the contents of that file as a string
+
+        // temp string to hold our result
+        String result = "";
+
+        // open an input stream, and use the getAssets() method
+        // to access the assets folder
+        InputStream myIS = getAssets().open(filename);
+
+        // number of bytes in our file
+        int size = myIS.available();
+        Log.d("file size", ""+size);
+
+        // make a new byte array of correct size
+        byte[] buffer = new byte[size];
+
+        // read the bytes of our file and copy into array buffer
+        myIS.read(buffer);
+
+        // convert buffer array into string
+        result = new String(buffer);
+        Log.d("contents of file", result);
+
+        // return the result
+        return result;
+
+
     }
 
 
